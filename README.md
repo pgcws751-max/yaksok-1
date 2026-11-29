@@ -92,6 +92,13 @@ src/
 - 모든 관리자 데이터는 `admin_*` 함수가 서버에서 관리자인지 확인한 뒤 돌려줘요. 회원 상세를 열 때마다 `admin_audit`에 기록돼요.
 - 관리자 추가: Supabase SQL Editor에서 `insert into admins (user_id) select id from profiles where username = '아이디';`
 
+## 화면 크기
+
+- ~599px 휴대폰: 하단 탭, 한 줄 배치
+- 600~899px 세로 태블릿: 화면 전체 사용(본문 가운데 760px), 하단 탭, 약 목록 2열, 시간대 4칸
+- 900px~ 가로 태블릿·PC: 왼쪽 세로 메뉴, 홈(점수·일정 | 다음 약)과 복용이력(달력 | 그날 기록) 2열, 약 목록 3열
+- 설치 앱·APK는 가로/세로 모두 지원
+
 ## 안드로이드 앱 (APK)
 
 - Capacitor로 웹앱을 감싼 안드로이드 프로젝트: `android/`, 설정 `capacitor.config.json` (앱 ID `com.pgcws751.yaksok`)

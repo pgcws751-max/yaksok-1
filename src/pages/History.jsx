@@ -46,7 +46,7 @@ function Calendar({ ctx }) {
   const rate = rateBetween(data.meds, data.logs, first, last, today, now);
 
   return (
-    <>
+    <div className="hist-grid">
       <section className="card cal" aria-label="복용 달력">
         <div className="cal-head">
           <button type="button" className="round sm" aria-label="이전 달" onClick={() => moveMonth(-1)}>
@@ -96,6 +96,7 @@ function Calendar({ ctx }) {
         )}
       </section>
 
+      <div className="hist-day">
       <h2 className="section-title">{dateLabel(selected)}</h2>
       {selSlots.length === 0 ? (
         <p className="empty" style={{ marginTop: 0 }}>이날은 드실 약이 없었어요</p>
@@ -154,7 +155,8 @@ function Calendar({ ctx }) {
           })}
         </ul>
       )}
-    </>
+      </div>
+    </div>
   );
 }
 
