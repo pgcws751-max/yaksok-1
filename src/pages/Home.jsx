@@ -94,6 +94,7 @@ export default function Home({ ctx }) {
     <main className="screen">
       {header}
 
+      <div className="home-grid">
       <section className="card score-card" aria-label="오늘 복용 현황">
         <div className="score-head">
           <div>
@@ -190,6 +191,7 @@ export default function Home({ ctx }) {
             );
           })}
       </ul>
+      </div>
 
       {next && (
         <button type="button" className="btn-text" style={{ margin: '0 auto 12px' }} onClick={() => navigate(`/alarm/${next.minutes}`)}>
