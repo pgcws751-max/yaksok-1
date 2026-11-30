@@ -50,6 +50,32 @@ const PATHS = {
   chevron: <path d="M9 5l7 7-7 7" />,
   text: <path d="M4 7V5h10v2M9 5v14M7 19h4M14 12v-1h6v1M17 11v8M15.5 19h3" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2.5" />
+      <path d="M8 11V8a4 4 0 018 0v3" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  eyeOff: (
+    <>
+      <path d="M4 4l16 16" />
+      <path d="M9.9 5.8A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 01-3 3.8M6.6 6.9A16 16 0 002.5 12S6 18.5 12 18.5a9 9 0 004.4-1.1" />
+      <path d="M10 10.2a2.8 2.8 0 003.8 3.8" />
+    </>
+  ),
+  id: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <circle cx="9" cy="11" r="2.2" />
+      <path d="M5.8 16a3.4 3.4 0 016.4 0M14.5 10h4M14.5 13.5h3" />
+    </>
+  ),
   chat: (
     <>
       <path d="M4 5h16v11H9l-4 3.5V16H4z" />
@@ -129,7 +155,7 @@ const PATHS = {
 
 const BOLD = new Set(['check', 'minus', 'plus']);
 
-export default function Icon({ name, size = 24, color = 'currentColor', strokeWidth, style }) {
+export default function Icon({ name, size = 24, color = 'currentColor', strokeWidth, style, className }) {
   return (
     <svg
       width={size}
@@ -142,6 +168,7 @@ export default function Icon({ name, size = 24, color = 'currentColor', strokeWi
       strokeLinejoin="round"
       aria-hidden="true"
       style={style}
+      className={className}
     >
       {PATHS[name]}
     </svg>

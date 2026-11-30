@@ -53,8 +53,8 @@ export default function AdminLogin({ ctx }) {
           </p>
         )}
 
-        <Field label="관리자 아이디" name="username" autoComplete="username" value={form.username} onChange={set('username')} />
-        <Field label="비밀번호" name="password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} />
+        <Field label="관리자 아이디" name="username" icon="id" autoCapitalize="none" placeholder="관리자 아이디" autoComplete="username" value={form.username} onChange={set('username')} />
+        <Field label="비밀번호" name="password" type="password" icon="lock" placeholder="비밀번호" autoComplete="current-password" value={form.password} onChange={set('password')} />
         <ErrorBox message={error} />
         <button type="submit" className="btn-primary" disabled={busy}>
           {busy ? '확인하는 중…' : '관리자 로그인'}

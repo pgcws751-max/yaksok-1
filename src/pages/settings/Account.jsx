@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { dialog } from '../../components/Dialog.jsx';
 import * as api from '../../lib/api.js';
 import { isSocial } from '../../lib/account.js';
-import { ErrorBox, Field, SubHeader } from '../../components/ui.jsx';
+import { ErrorBox, Field, FormSection, SubHeader } from '../../components/ui.jsx';
 
 export default function Account({ ctx }) {
   const { user, setUser, toast } = ctx;
@@ -39,30 +39,36 @@ export default function Account({ ctx }) {
     <main className="screen">
       <SubHeader title="계정" back="/settings" />
 
-      <div className="pad" style={{ marginTop: 20 }}>
-        <button type="button" className="btn-primary" onClick={logout}>
-          로그아웃
-        </button>
+      <div className="form" style={{ paddingBottom: 0 }}>
+        <FormSection title="로그아웃" desc="이 기기에서 로그아웃해요. 기록은 그대로 남아요.">
+          <button type="button" className="btn-primary" onClick={logout}>
+            로그아웃
+          </button>
+        </FormSection>
       </div>
 
-      <h2 className="section-title" style={{ marginTop: 32 }}>회원탈퇴</h2>
-      {!leaving ? (
-        <div className="pad">
-          <p className="set-desc" style={{ marginTop: 0 }}>탈퇴하면 등록한 약과 복용 기록이 모두 지워져요.</p>
-          <button type="button" className="btn-text danger" style={{ paddingLeft: 0 }} onClick={() => setLeaving(true)}>
-            회원탈퇴 하기
-          </button>
-        </div>
-      ) : (
-        <form className="form" style={{ marginTop: 0 }} onSubmit={leave} noValidate>
-          {!isSocial(user) && (
-            <Field label="비밀번호 확인" name="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <form className="form" style={{ marginTop: 0 }} onSubmit={leave} noValidate>
+        <FormSection title="회원탈퇴" desc="탈퇴하면 등록한 약과 복용 기록이 모두 지워지고 되돌릴 수 없어요.">
+          {!leaving ? (
+            <button type="button" className="btn-outline danger-outline" onClick={() => setLeaving(true)}>
+              회원탈퇴 하기
+            </button>
+          ) : (
+            <>
+              {!isSocial(user) && (
+                <Field label="비밀번호 확인" name="password" type="password" icon="lock" required autoComplete="current-password" placeholder="지금 쓰는 비밀번호" value={password} onChange={(e) => setPassword(e.target.value)} />
+              )}
+              <ErrorBox message={error} />
+              <button type="submit" className="btn-danger">
+                탈퇴하기
+              </button>
+              <button type="button" className="btn-text" onClick={() => setLeaving(false)}>
+                그만두기
+              </button>
+            </>
           )}
-          <ErrorBox message={error} />
-          <button type="submit" className="btn-danger">탈퇴하기</button>
-          <button type="button" className="btn-text" onClick={() => setLeaving(false)}>그만두기</button>
-        </form>
-      )}
+        </FormSection>
+      </form>
     </main>
   );
 }
