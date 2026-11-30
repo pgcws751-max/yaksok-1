@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { dialog } from '../components/Dialog.jsx';
 import Icon from '../components/Icon.jsx';
 import { medColor } from '../components/MedIcon.jsx';
@@ -29,9 +29,51 @@ function Calendar({ ctx }) {
   for (let k = first; k <= last; k = addDays(k, 1)) cells.push(k);
 
   const d = parseKey(month);
+  const [slide, setSlide] = useState(''); // 'next' | 'prev' (넘어가는 효과)
   const moveMonth = (n) => {
     const nd = new Date(d.getFullYear(), d.getMonth() + n, 1);
+    setSlide(n > 0 ? 'next' : 'prev');
     setMonth(`${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}-01`);
+  };
+
+  // 좌우로 밀어서 달 넘기기: 왼쪽으로 밀면 다음 달, 오른쪽으로 밀면 이전 달
+  const swipe = useRef(null);
+  const swiped = useRef(false);
+  const start = (x, y) => {
+    swipe.current = { x, y, t: Date.now() };
+    swiped.current = false;
+  };
+  const end = (x, y) => {
+    const s0 = swipe.current;
+    swipe.current = null;
+    if (!s0) return;
+    const dx = x - s0.x;
+    const dy = y - s0.y;
+    // 가로로 50px 이상, 세로보다 확실히 많이, 1초 안에 밀었을 때만
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s0.t < 1000) {
+      swiped.current = true;
+      moveMonth(dx < 0 ? 1 : -1);
+    }
+  };
+  // 휴대폰: 손가락 / PC: 마우스로 끌기
+  const onTouchStart = (e) => start(e.touches[0].clientX, e.touches[0].clientY);
+  const onTouchEnd = (e) => end(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+  const onMouseDown = (e) => {
+    if (e.button !== 0) return;
+    start(e.clientX, e.clientY);
+    const up = (ev) => {
+      window.removeEventListener('mouseup', up);
+      end(ev.clientX, ev.clientY);
+    };
+    window.addEventListener('mouseup', up);
+  };
+  // 밀고 난 직후의 클릭(날짜 선택)은 무시
+  const onClickCapture = (e) => {
+    if (swiped.current) {
+      e.stopPropagation();
+      e.preventDefault();
+      swiped.current = false;
+    }
   };
 
   const selSlots = slotsOn(data.meds, data.logs, selected);
@@ -81,7 +123,16 @@ function Calendar({ ctx }) {
           </ul>
         </div>
 
-        <div className="cal2-grid" aria-label={`${d.getMonth() + 1}월 달력`}>
+        <div
+          key={month}
+          className={`cal2-grid ${slide ? `slide-${slide}` : ''}`}
+          aria-label={`${d.getMonth() + 1}월 달력. 옆으로 밀면 다른 달로 넘어가요`}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={() => (swipe.current = null)}
+          onMouseDown={onMouseDown}
+          onClickCapture={onClickCapture}
+        >
           {[1, 2, 3, 4, 5, 6, 0].map((w) => (
             <span key={w} className={`cal2-wd ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''}`}>
               {WEEKDAYS[w]}
@@ -112,7 +163,7 @@ function Calendar({ ctx }) {
             );
           })}
         </div>
-        <p className="cal2-hint">날짜를 누르면 그날 기록을 볼 수 있어요</p>
+        <p className="cal2-hint">날짜를 누르면 그날 기록 · 옆으로 밀면 다른 달</p>
       </section>
 
       <div className="hist-day">

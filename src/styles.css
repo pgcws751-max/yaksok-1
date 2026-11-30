@@ -979,3 +979,10 @@ td.adm-empty { display: table-cell; }
   .cal2-counts li { flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px; font-size: 0.75rem; white-space: nowrap; }
   .cal2-counts li b { margin-left: 0; font-size: 1rem; }
 }
+
+/* 달력 좌우 밀기 */
+.cal2-grid { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cal2-grid.slide-next { animation: cal-slide-next 0.28s ease-out; }
+.cal2-grid.slide-prev { animation: cal-slide-prev 0.28s ease-out; }
+@keyframes cal-slide-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes cal-slide-prev { from { opacity: 0; transform: translateX(-28px); } }
