@@ -889,3 +889,72 @@ td.adm-empty { display: table-cell; }
 .error-box { margin: 0; }
 .btn-outline.danger-outline { color: var(--warn); border-color: #f3c4c7; }
 .form + .form { margin-top: 12px !important; }
+
+/* ───── 복용이력 달력 (크게 · 칸 전체 색) ───── */
+.cal2 { margin: 14px 20px 0; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 14px; }
+.cal2-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal2-nav { width: 44px; height: 44px; border: none; border-radius: 14px; background: var(--field); color: var(--ink-2); display: grid; place-items: center; flex: none; }
+.cal2-nav:active { transform: scale(0.95); }
+.cal2-title { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cal2-title b { font-size: 1.375rem; font-weight: 900; letter-spacing: -0.03em; }
+.cal2-today { height: 26px; padding: 0 10px; border: none; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 0.75rem; font-weight: 700; }
+
+.cal2-summary { display: flex; align-items: stretch; gap: 10px; }
+.cal2-rate { flex: none; min-width: 108px; padding: 12px 14px; border-radius: 16px; background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.cal2-rate span { font-size: 0.75rem; font-weight: 600; opacity: 0.9; }
+.cal2-rate b { font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; }
+.cal2-rate b small { font-size: 1rem; font-weight: 800; margin-left: 1px; }
+.cal2-rate em { font-style: normal; font-size: 0.75rem; opacity: 0.9; }
+.cal2-counts { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.cal2-counts li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--field); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.cal2-counts li b { margin-left: auto; font-weight: 800; color: var(--ink); }
+.cal2-counts i { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 0.8125rem; font-weight: 900; color: #fff; flex: none; }
+.cal2-counts .done i { background: var(--primary); }
+.cal2-counts .partial i { background: #f08a24; }
+.cal2-counts .missed i { background: var(--warn); }
+
+.cal2-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal2-wd { text-align: center; padding: 2px 0 4px; font-size: 0.875rem; font-weight: 700; color: var(--ink-3); }
+.cal2-wd.sun { color: var(--warn); }
+.cal2-wd.sat { color: var(--primary); }
+.cal2-day {
+  position: relative; aspect-ratio: 1 / 1; min-height: 44px; padding: 0; border: 2px solid transparent; border-radius: 14px;
+  background: var(--field); color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform 0.1s;
+}
+.cal2-day:active { transform: scale(0.95); }
+.cal2-day b { font-size: 1.125rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.cal2-day i { height: 14px; display: grid; place-items: center; font-style: normal; font-size: 0.75rem; font-weight: 900; line-height: 1; }
+.cal2-day.sun b { color: var(--warn); }
+.cal2-day.st-none { background: transparent; }
+.cal2-day.st-none b { color: var(--ink-4); font-weight: 600; }
+.cal2-day.st-future { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.cal2-day.st-future b { color: var(--ink-3); font-weight: 700; }
+.cal2-day.st-done { background: var(--primary); color: #fff; }
+.cal2-day.st-done b { color: #fff; }
+.cal2-day.st-partial { background: #fff1e3; color: #b85c00; }
+.cal2-day.st-partial b { color: #8a4600; }
+.cal2-day.st-missed { background: #fde7e9; color: var(--warn); }
+.cal2-day.st-missed b { color: #a8222c; }
+.cal2-day.st-today { background: #fff; }
+.cal2-day.is-today { border-color: var(--ink); }
+.cal2-day.is-today i { color: var(--primary); font-size: 0.625rem; }
+.cal2-day.st-done.is-today i { color: #fff; }
+.cal2-day.is-sel { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary); z-index: 1; }
+.cal2-empty { aspect-ratio: 1 / 1; }
+.cal2-hint { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--ink-3); }
+
+@media (min-width: 600px) {
+  .cal2 { padding: 22px 20px 18px; gap: 16px; }
+  .cal2-grid { gap: 8px; }
+  .cal2-day b { font-size: 1.375rem; }
+  .cal2-day i { height: 16px; font-size: 0.875rem; }
+  .cal2-rate { min-width: 140px; }
+  .cal2-rate b { font-size: 2.5rem; }
+  .cal2-counts { flex-direction: row; align-items: stretch; }
+  .cal2-counts li { flex: 1; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; }
+  .cal2-counts li b { margin-left: 0; font-size: 1.25rem; }
+}
+@media (min-width: 900px) {
+  .hist-grid > .cal2 { margin: 0; }
+}

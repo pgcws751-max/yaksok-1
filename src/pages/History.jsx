@@ -16,14 +16,6 @@ const STATUS_TEXT = {
   none: '약 없음',
 };
 
-function Mark({ status, day }) {
-  return (
-    <span className={`mark ${status}`} aria-hidden="true">
-      {status === 'done' ? <Icon name="check" size={16} /> : status === 'partial' || status === 'missed' ? '!' : day}
-    </span>
-  );
-}
-
 function Calendar({ ctx }) {
   const { data, today, now, takeSlot, untakeDose } = ctx;
   const [month, setMonth] = useState(monthStart(today));
@@ -44,56 +36,83 @@ function Calendar({ ctx }) {
 
   const selSlots = slotsOn(data.meds, data.logs, selected);
   const rate = rateBetween(data.meds, data.logs, first, last, today, now);
+  const statusOf = {};
+  const counts = { done: 0, partial: 0, missed: 0 };
+  cells.forEach((k) => {
+    if (!k) return;
+    const st = dayStatus(data.meds, data.logs, k, today, now);
+    statusOf[k] = st;
+    if (counts[st] != null && k < today) counts[st] += 1;
+    if (k === today && (st === 'done' || st === 'partial')) counts[st] += 1;
+  });
 
   return (
     <div className="hist-grid">
-      <section className="card cal" aria-label="복용 달력">
-        <div className="cal-head">
-          <button type="button" className="round sm" aria-label="이전 달" onClick={() => moveMonth(-1)}>
-            <Icon name="back" size={18} strokeWidth={2.8} />
+      <section className="card cal2" aria-label="복용 달력">
+        <div className="cal2-head">
+          <button type="button" className="cal2-nav" aria-label="이전 달" onClick={() => moveMonth(-1)}>
+            <Icon name="back" size={22} strokeWidth={2.6} />
           </button>
-          <b>
-            {d.getFullYear()}년 {d.getMonth() + 1}월
-          </b>
-          <button type="button" className="round sm" aria-label="다음 달" onClick={() => moveMonth(1)}>
-            <Icon name="chevron" size={18} strokeWidth={2.8} />
+          <div className="cal2-title">
+            <b>
+              {d.getFullYear()}년 {d.getMonth() + 1}월
+            </b>
+            {month !== monthStart(today) && (
+              <button type="button" className="cal2-today" onClick={() => { setMonth(monthStart(today)); setSelected(today); }}>
+                이번 달로
+              </button>
+            )}
+          </div>
+          <button type="button" className="cal2-nav" aria-label="다음 달" onClick={() => moveMonth(1)}>
+            <Icon name="chevron" size={22} strokeWidth={2.6} />
           </button>
         </div>
-        <div className="cal-grid">
+
+        <div className="cal2-summary">
+          <div className="cal2-rate">
+            <span>이달 복용률</span>
+            <b>{rate.percent == null ? '-' : rate.percent}<small>{rate.percent == null ? '' : '%'}</small></b>
+            <em>{rate.due ? `${rate.taken} / ${rate.due}번` : '기록 없음'}</em>
+          </div>
+          <ul className="cal2-counts" aria-label="이달 요약">
+            <li className="done"><i aria-hidden="true"><Icon name="check" size={13} strokeWidth={3.4} /></i>모두 드심<b>{counts.done}일</b></li>
+            <li className="partial"><i aria-hidden="true">!</i>일부 놓침<b>{counts.partial}일</b></li>
+            <li className="missed"><i aria-hidden="true"><Icon name="close" size={12} strokeWidth={3.4} /></i>못 드심<b>{counts.missed}일</b></li>
+          </ul>
+        </div>
+
+        <div className="cal2-grid" aria-label={`${d.getMonth() + 1}월 달력`}>
           {[1, 2, 3, 4, 5, 6, 0].map((w) => (
-            <span key={w} className={`cal-wd ${w === 0 ? 'sun' : ''}`}>
+            <span key={w} className={`cal2-wd ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''}`}>
               {WEEKDAYS[w]}
             </span>
           ))}
           {cells.map((k, i) => {
-            if (!k) return <span key={`e${i}`} />;
-            const st = dayStatus(data.meds, data.logs, k, today, now);
+            if (!k) return <span key={`e${i}`} className="cal2-empty" />;
+            const st = statusOf[k];
             const day = Number(k.slice(8));
+            const wd = weekdayOf(k);
             return (
               <button
                 key={k}
                 type="button"
-                className={`cal-day ${k === selected ? 'is-sel' : ''} ${k === today ? 'is-today' : ''}`}
-                aria-label={`${shortLabel(k)} ${STATUS_TEXT[st]}`}
+                className={`cal2-day st-${st} ${k === selected ? 'is-sel' : ''} ${k === today ? 'is-today' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}`}
+                aria-label={`${shortLabel(k)} ${k === today ? '오늘 ' : ''}${STATUS_TEXT[st]}`}
                 aria-pressed={k === selected}
                 onClick={() => setSelected(k)}
               >
-                <Mark status={st} day={day} />
-                {(st === 'done' || st === 'partial' || st === 'missed') && <small>{day}</small>}
+                <b>{day}</b>
+                <i aria-hidden="true">
+                  {st === 'done' && <Icon name="check" size={14} strokeWidth={3.4} />}
+                  {st === 'partial' && '!'}
+                  {st === 'missed' && <Icon name="close" size={13} strokeWidth={3.4} />}
+                  {k === today && st !== 'done' && st !== 'partial' && st !== 'missed' && '오늘'}
+                </i>
               </button>
             );
           })}
         </div>
-        <div className="legend">
-          <div><i className="f" />모두 드심</div>
-          <div><i className="o" />일부 놓침</div>
-          <div><i className="x" />못 드심</div>
-        </div>
-        {rate.percent != null && (
-          <p className="cal-rate">
-            이번 달 복용률 <b>{rate.percent}%</b> ({rate.taken}/{rate.due}번)
-          </p>
-        )}
+        <p className="cal2-hint">날짜를 누르면 그날 기록을 볼 수 있어요</p>
       </section>
 
       <div className="hist-day">
