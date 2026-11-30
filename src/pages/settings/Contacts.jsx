@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from '../../components/Icon.jsx';
 import { dialog } from '../../components/Dialog.jsx';
-import { ErrorBox, Field, SubHeader } from '../../components/ui.jsx';
+import { ErrorBox, Field, FormSection, SubHeader } from '../../components/ui.jsx';
 import { RELATIONS, addContact, listContacts, phoneText, removeContact } from '../../lib/contacts.js';
 
 export default function Contacts({ ctx }) {
@@ -62,10 +62,11 @@ export default function Contacts({ ctx }) {
       {!list.length && !adding && <p className="empty">아직 등록한 연락처가 없어요.<br />자주 연락하는 가족이나 보호자를 넣어 두세요.</p>}
 
       {adding ? (
-        <form className="form card contact-form" onSubmit={submit} noValidate>
-          <Field label="이름" name="name" placeholder="예: 김영희" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <form className="form" style={{ marginTop: 16 }} onSubmit={submit} noValidate>
+          <FormSection title="새 연락처">
+          <Field label="이름" name="name" icon="user" required placeholder="예: 김영희" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <div className="field">
-            <label>관계</label>
+            <span className="label-like">관계</span>
             <div className="chips">
               {RELATIONS.map((r) => (
                 <button key={r} type="button" className={`chip-opt ${form.relation === r ? 'is-on' : ''}`} aria-pressed={form.relation === r} onClick={() => setForm({ ...form, relation: r })}>
@@ -74,7 +75,7 @@ export default function Contacts({ ctx }) {
               ))}
             </div>
           </div>
-          <Field label="전화번호" name="phone" type="tel" inputMode="numeric" placeholder="010-0000-0000" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          <Field label="전화번호" name="phone" type="tel" icon="phone" required inputMode="numeric" placeholder="010-0000-0000" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           <ErrorBox message={error} />
           <div className="push-actions">
             <button type="button" className="btn-soft" onClick={() => setAdding(false)}>
@@ -84,6 +85,7 @@ export default function Contacts({ ctx }) {
               추가하기
             </button>
           </div>
+          </FormSection>
         </form>
       ) : (
         <div className="pad" style={{ marginTop: 12 }}>

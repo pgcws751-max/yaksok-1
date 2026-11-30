@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import * as api from '../../lib/api.js';
 import { navigate } from '../../router.js';
-import { ErrorBox, Field } from '../../components/ui.jsx';
+import { CheckRow, ErrorBox, Field, FormSection } from '../../components/ui.jsx';
 import Icon from '../../components/Icon.jsx';
 
 export default function Login({ ctx }) {
@@ -51,23 +51,21 @@ export default function Login({ ctx }) {
       </div>
 
       <form className="form" onSubmit={submit} noValidate>
-        <Field label="아이디" name="username" autoComplete="username" value={form.username} onChange={set('username')} />
-        <Field label="비밀번호" name="password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} />
-        <label className="check">
-          <input type="checkbox" checked={form.autoLogin} onChange={set('autoLogin')} />
-          <span>자동 로그인</span>
-        </label>
-        <ErrorBox message={error} />
-        <button type="submit" className="btn-primary" disabled={busy}>
-          로그인
-        </button>
+        <FormSection>
+          <Field label="아이디" name="username" icon="id" autoComplete="username" autoCapitalize="none" placeholder="아이디를 적어 주세요" value={form.username} onChange={set('username')} />
+          <Field label="비밀번호" name="password" type="password" icon="lock" autoComplete="current-password" placeholder="비밀번호를 적어 주세요" value={form.password} onChange={set('password')} />
+          <CheckRow name="autoLogin" checked={form.autoLogin} onChange={set('autoLogin')} title="자동 로그인" desc="다음부터 바로 들어와요" />
+          <ErrorBox message={error} />
+          <button type="submit" className="btn-primary" disabled={busy} style={{ height: '3.5rem', fontSize: '1.0625rem' }}>
+            {busy ? '확인하는 중…' : '로그인'}
+          </button>
+          <div className="auth-links" style={{ marginTop: -6 }}>
+            <button type="button" onClick={() => navigate('/find-id')}>아이디 찾기</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" onClick={() => navigate('/find-password')}>비밀번호 찾기</button>
+          </div>
+        </FormSection>
       </form>
-
-      <div className="links">
-        <button type="button" onClick={() => navigate('/find-id')}>아이디 찾기</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" onClick={() => navigate('/find-password')}>비밀번호 찾기</button>
-      </div>
 
       {providers.length > 0 && (
         <div className="social">
@@ -87,9 +85,10 @@ export default function Login({ ctx }) {
         </div>
       )}
 
-      <div className="pad" style={{ display: 'grid', gap: 12, padding: '8px 20px 32px' }}>
+      <p className="divider">처음 오셨나요?</p>
+      <div className="auth-alt">
         <button type="button" className="btn-outline" onClick={() => navigate('/signup')}>
-          처음이세요? 회원가입
+          회원가입
         </button>
         <button type="button" className="btn-text" onClick={demo}>
           가입 없이 체험해 보기

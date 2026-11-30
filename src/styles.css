@@ -809,3 +809,83 @@ td.adm-empty { display: table-cell; }
   .wiz .wiz-top, .wiz .wiz-bar, .wiz .wiz-body, .wiz .wiz-foot { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
   .wiz .wiz-bar { width: calc(100% - 40px); max-width: 720px; }
 }
+
+/* ───────── 입력 화면 (폼) ─────────
+   입력칸은 흰 바탕 + 테두리로 "적는 곳"임을 분명하게, 바꿀 수 없는 값은 회색 상자로 구분 */
+.form { gap: 0; padding-bottom: 28px; }
+.form-card { margin: 16px 20px 0; padding: 20px 18px; border-radius: 20px; background: var(--card); }
+.form > .form-card:first-child { margin-top: 0; }
+.form .form-card { margin-left: 0; margin-right: 0; }
+.form-card h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.form-desc { margin: 0 0 4px; font-size: 0.8125rem; color: var(--ink-3); line-height: 1.5; }
+.form-fields { margin-top: 14px; display: flex; flex-direction: column; gap: 18px; }
+.form-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.form-actions .btn-primary, .form-actions .btn-outline, .form-actions .btn-danger { height: 3.5rem; font-size: 1.0625rem; }
+
+.field { gap: 8px; }
+.field > label, .label-like { display: flex; align-items: center; gap: 2px; font-size: 0.9375rem; font-weight: 700; color: var(--ink-2); }
+.field .req { color: var(--warn); font-weight: 800; margin-left: 2px; }
+
+/* 입력칸 */
+.input-wrap {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  min-height: 3.375rem; padding: 0 14px; border: 1.5px solid #c9d0d8; border-radius: 14px; background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-wrap:hover { border-color: #aab3bd; }
+.input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.input-wrap.is-error { border-color: var(--warn); }
+.input-wrap.is-error:focus-within { box-shadow: 0 0 0 4px var(--warn-soft); }
+.input-wrap .ico { flex: none; color: var(--ink-4); transition: color 0.15s; }
+.input-wrap:focus-within .ico { color: var(--primary); }
+.input-wrap .ok-ico { flex: none; color: #12805c; }
+.input-wrap input, .input-wrap textarea {
+  flex: 1; min-width: 0; height: 100%; min-height: 3.125rem; padding: 0; border: none; outline: none; background: none;
+  font: inherit; font-size: 1.0625rem; color: var(--ink); box-shadow: none;
+}
+.input-wrap input::placeholder, .input-wrap textarea::placeholder { color: #a3acb6; }
+.input-wrap.area { padding: 12px 14px; align-items: stretch; }
+.input-wrap.area textarea { min-height: 4.5rem; resize: vertical; line-height: 1.55; }
+.input-wrap input[type='date'] { min-height: 3.125rem; }
+.pw-eye { flex: none; width: 40px; height: 40px; margin-right: -8px; border: none; border-radius: 10px; background: none; color: var(--ink-3); display: grid; place-items: center; }
+.pw-eye:hover { background: var(--field); }
+
+/* 안내·결과 문구 */
+.field-msg { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 0.8125rem; line-height: 1.45; color: var(--ink-3); }
+.field-msg.ok { color: #12805c; font-weight: 600; }
+.field-msg.error { color: var(--warn); font-weight: 600; }
+
+/* 바꿀 수 없는 값 */
+.readonly-box { min-height: 3.375rem; padding: 0 14px; border-radius: 14px; background: var(--field); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.readonly-box span { font-size: 1.0625rem; font-weight: 600; color: var(--ink-2); }
+.readonly-box em { font-style: normal; font-size: 0.75rem; font-weight: 600; color: var(--ink-3); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* 예전 방식 입력칸(직접 쓴 input)도 같은 모양으로 */
+.field > input, .field > textarea {
+  min-height: 3.375rem; padding: 12px 14px; border: 1.5px solid #c9d0d8; border-radius: 14px; background: #fff; font-size: 1.0625rem;
+}
+.field > input:focus, .field > textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); background: #fff; }
+.auth .field input { background: #fff; }
+
+/* 체크 한 줄 */
+.check-row { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1.5px solid #c9d0d8; border-radius: 14px; background: #fff; cursor: pointer; }
+.check-row.is-on { border-color: var(--primary); background: #f5f9ff; }
+.check-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-row:focus-within { box-shadow: 0 0 0 4px var(--primary-soft); }
+.check-box { width: 24px; height: 24px; flex: none; border-radius: 7px; border: 2px solid #aab3bd; background: #fff; display: grid; place-items: center; color: #fff; margin-top: 1px; }
+.check-row.is-on .check-box { border-color: var(--primary); background: var(--primary); }
+.check-txt { display: flex; flex-direction: column; gap: 2px; }
+.check-txt b { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.check-txt small { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.45; }
+
+/* 시작 화면(로그인) 카드 */
+.auth .form { margin-top: 24px; }
+.auth-card { margin: 0; }
+.auth-links { margin-top: 4px; display: flex; justify-content: center; gap: 4px; color: var(--line); }
+.auth-links button { height: 2.5rem; padding: 0 10px; border: none; background: none; font-size: 0.9375rem; font-weight: 600; color: var(--ink-3); }
+.auth-alt { margin: 18px 20px 32px; display: grid; gap: 10px; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 22px 20px 0; font-size: 0.8125rem; color: var(--ink-3); }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #d9dee3; }
+.error-box { margin: 0; }
+.btn-outline.danger-outline { color: var(--warn); border-color: #f3c4c7; }
+.form + .form { margin-top: 12px !important; }

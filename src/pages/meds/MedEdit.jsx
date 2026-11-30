@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { dialog } from '../../components/Dialog.jsx';
 import { newId } from '../../lib/storage.js';
 import { navigate } from '../../router.js';
-import { ErrorBox, Field, MenuRow, SubHeader } from '../../components/ui.jsx';
+import { CheckRow, ErrorBox, Field, FormSection, MenuRow, SubHeader, TextArea } from '../../components/ui.jsx';
 import { formatTime } from '../../time.js';
 import { daysText } from './MedList.jsx';
 
@@ -76,37 +76,49 @@ export default function MedEdit({ ctx, id }) {
     <main className="screen">
       <SubHeader title={existing ? '약 정보 수정' : '약 등록'} sub={existing ? null : '1단계 · 약 정보'} back="/meds" />
       <form className="form" onSubmit={submit} noValidate>
-        <Field label="약 이름" name="name" placeholder="예: 혈압약" value={form.name} onChange={set('name')} />
-
-        <div className="field">
-          <Field label="1회 용량" name="dose" value={form.dose} onChange={set('dose')} />
-          <div className="chips">
-            {DOSE_CHIPS.map((c) => (
-              <button type="button" key={c} className={`chip-opt ${form.dose === c ? 'is-on' : ''}`} onClick={() => setForm({ ...form, dose: c })}>
-                {c}
-              </button>
-            ))}
+        <FormSection title="약 정보">
+          <Field label="약 이름" name="name" icon="pill" required placeholder="예: 혈압약" value={form.name} onChange={set('name')} />
+          <div className="field">
+            <Field label="1회 용량" name="dose" icon="pill" required placeholder="예: 1알" value={form.dose} onChange={set('dose')} hint="아래에서 고르거나 직접 적어 주세요" />
+            <div className="chips">
+              {DOSE_CHIPS.map((c) => (
+                <button type="button" key={c} className={`chip-opt ${form.dose === c ? 'is-on' : ''}`} aria-pressed={form.dose === c} onClick={() => setForm({ ...form, dose: c })}>
+                  {c}
+                </button>
+              ))}
+            </div>
           </div>
+        </FormSection>
+
+        <FormSection title="복용 기간">
+          <Field label="시작일" name="startDate" type="date" icon="calendar" required value={form.startDate} onChange={set('startDate')} />
+          <CheckRow name="ongoing" checked={form.ongoing} onChange={set('ongoing')} title="끝나는 날 없이 계속 먹어요" />
+          {!form.ongoing && (
+            <Field
+              label="종료일"
+              name="endDate"
+              type="date"
+              icon="calendar"
+              required
+              min={form.startDate}
+              value={form.endDate}
+              onChange={set('endDate')}
+              status={form.endDate && form.endDate < form.startDate ? 'error' : undefined}
+              message={form.endDate && form.endDate < form.startDate ? '시작일보다 뒤여야 해요' : undefined}
+            />
+          )}
+        </FormSection>
+
+        <FormSection title="메모">
+          <TextArea label="약에 대해 기억할 것" name="memo" placeholder="예: 물과 함께 드세요" value={form.memo} onChange={set('memo')} hint="알림 화면에 함께 보여요" />
+        </FormSection>
+
+        <div className="form-actions">
+          <ErrorBox message={error} />
+          <button type="submit" className="btn-primary">
+            {existing ? '저장하기' : '다음 · 복용시간 정하기'}
+          </button>
         </div>
-
-        <Field label="복용 시작일" name="startDate" type="date" value={form.startDate} onChange={set('startDate')} />
-        <label className="check">
-          <input type="checkbox" checked={form.ongoing} onChange={set('ongoing')} />
-          <span>끝나는 날 없이 계속 먹어요</span>
-        </label>
-        {!form.ongoing && (
-          <Field label="복용 종료일" name="endDate" type="date" min={form.startDate} value={form.endDate} onChange={set('endDate')} />
-        )}
-
-        <div className="field">
-          <label htmlFor="f_memo">메모</label>
-          <textarea id="f_memo" rows={3} placeholder="예: 물과 함께 드세요" value={form.memo} onChange={set('memo')} />
-        </div>
-
-        <ErrorBox message={error} />
-        <button type="submit" className="btn-primary">
-          {existing ? '저장하기' : '다음 · 복용시간 정하기'}
-        </button>
       </form>
 
       {existing && (
