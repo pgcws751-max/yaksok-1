@@ -958,3 +958,24 @@ td.adm-empty { display: table-cell; }
 @media (min-width: 900px) {
   .hist-grid > .cal2 { margin: 0; }
 }
+
+/* 달력 겹침 수정: 칸은 화면 폭에 맞춰 줄고(최소 크기 고정 없음), 숫자도 폭에 맞춰 줄어듦 */
+.cal2-day { min-height: 0; min-width: 0; }
+.cal2-day b { font-size: min(1.125rem, 4.6vw); }
+.cal2-day.is-sel { box-shadow: none; outline: 3px solid var(--primary); outline-offset: -3px; }
+.cal2-day.st-done.is-sel { outline-color: var(--ink); }
+@media (max-width: 400px) {
+  .cal2 { margin: 12px 12px 0; padding: 14px 10px 12px; gap: 12px; }
+  .cal2-grid { gap: 4px; }
+  .cal2-day { border-radius: 10px; border-width: 2px; }
+  .cal2-day i { height: 12px; font-size: 0.6875rem; }
+  .cal2-day i svg { width: 12px; height: 12px; }
+  .cal2-wd { font-size: 0.8125rem; }
+  .cal2-summary { flex-direction: column; gap: 8px; }
+  .cal2-rate { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; padding: 10px 14px; }
+  .cal2-rate b { font-size: 1.75rem; }
+  .cal2-rate em { margin-left: auto; }
+  .cal2-counts { flex-direction: row; gap: 6px; }
+  .cal2-counts li { flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px; font-size: 0.75rem; white-space: nowrap; }
+  .cal2-counts li b { margin-left: 0; font-size: 1rem; }
+}
