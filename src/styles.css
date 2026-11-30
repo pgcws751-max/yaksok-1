@@ -986,3 +986,24 @@ td.adm-empty { display: table-cell; }
 .cal2-grid.slide-prev { animation: cal-slide-prev 0.28s ease-out; }
 @keyframes cal-slide-next { from { opacity: 0; transform: translateX(28px); } }
 @keyframes cal-slide-prev { from { opacity: 0; transform: translateX(-28px); } }
+
+/* ===== 홈: 날짜 이동 (◀ ▶, 좌우로 밀기) ===== */
+.day-nav { display: flex; align-items: center; gap: 4px; margin-left: -6px; flex-wrap: wrap; }
+.day-nav-btn { width: 32px; height: 32px; border: none; border-radius: 10px; background: transparent; color: var(--ink-3); display: grid; place-items: center; flex: none; }
+.day-nav-btn:active { background: var(--field); transform: scale(0.94); }
+.day-nav-label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.day-nav-label em { font-style: normal; font-size: 0.75rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #eef0f3; color: var(--ink-3); }
+.day-nav-label em.future { background: #e8f3ff; color: var(--primary); }
+.day-nav-today { margin-left: 4px; height: 28px; padding: 0 10px; border: none; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.8125rem; font-weight: 700; }
+.home-swipe { touch-action: pan-y; min-height: 50vh; }
+.home-swipe.slide-next { animation: cal-slide-next 0.28s ease-out; }
+.home-swipe.slide-prev { animation: cal-slide-prev 0.28s ease-out; }
+.day-slot .btn-soft { margin-top: 12px; height: 3rem; background: #e8f3ff; color: var(--primary); }
+.dose-head em.good { color: var(--primary); }
+.day-slots { padding-bottom: 16px; }
+@media (min-width: 900px) {
+  .day-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; margin: 14px 20px 0; align-items: start; }
+  .day-grid > * , .day-slots > * { margin-left: 0 !important; margin-right: 0 !important; }
+  .day-grid > .day-sum { margin-top: 0; }
+  .day-slots > .day-slot:first-child { margin-top: 0; }
+}
