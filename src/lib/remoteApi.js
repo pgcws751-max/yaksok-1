@@ -322,3 +322,21 @@ export const adminStats = () => adminRpc('admin_stats');
 export const adminUsers = () => adminRpc('admin_users');
 export const adminUserDetail = (id) => adminRpc('admin_user_detail', { p_user: id });
 export const adminAuditLog = () => adminRpc('admin_audit_log', { p_limit: 100 });
+
+// 약봉투·처방전 사진 읽기 (scan-rx 서버 함수). 서버에 키가 없으면 { configured: false }
+export async function scanPrescription({ base64, mediaType }) {
+  const { data, error } = await sb.functions.invoke('scan-rx', { body: { image: base64, mediaType } });
+  if (error) {
+    if (error instanceof FunctionsHttpError) {
+      let msg = '';
+      try {
+        msg = (await error.context.json()).error;
+      } catch {
+        /* 무시 */
+      }
+      fail(msg || '사진을 읽지 못했어요');
+    }
+    fail('인터넷 연결을 확인해 주세요');
+  }
+  return data;
+}

@@ -124,6 +124,15 @@ export default function MedWizard({ ctx }) {
               <small>예: "혈압약 아침 저녁 한 알씩 식후 오늘부터"</small>
             </span>
           </button>
+          <button type="button" className="wiz-voice-all wiz-photo-all" onClick={() => navigate('/meds/scan', { replace: true })}>
+            <span className="core">
+              <Icon name="camera" size={28} color="#fff" strokeWidth={2.2} />
+            </span>
+            <span>
+              <b>약봉투·처방전 사진으로 등록</b>
+              <small>찍기만 하면 약 이름과 먹는 법을 채워 드려요</small>
+            </span>
+          </button>
           <p className="wiz-or">또는 아래에서 고르세요</p>
           <div className="wiz-chips">
             {COMMON_MEDS.map((n) => (
