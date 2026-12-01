@@ -147,7 +147,7 @@ h1, h2, h3, p { margin: 0; }
 .back { display: inline-flex; align-items: center; gap: 2px; height: 40px; margin-left: -6px; padding: 0 6px; border: none; background: none; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
 .btn-primary { width: 100%; height: 3.25rem; border: none; border-radius: var(--r); background: var(--primary); color: #fff; font-size: 1.0625rem; font-weight: 700; }
 .btn-primary:disabled { opacity: 0.6; }
-.btn-primary.with-icon { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-primary.with-icon, .btn-soft.with-icon { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .btn-outline { width: 100%; height: 3.25rem; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; }
 .btn-text { height: 2.75rem; border: none; background: none; font-size: 0.9375rem; font-weight: 600; color: var(--ink-3); }
 .btn-text.danger { color: var(--warn); }
@@ -1007,3 +1007,46 @@ td.adm-empty { display: table-cell; }
   .day-grid > .day-sum { margin-top: 0; }
   .day-slots > .day-slot:first-child { margin-top: 0; }
 }
+
+/* ===== 사진으로 약 등록 ===== */
+.scan .notice { margin: 12px 0 0; }
+.scan-sample { background: var(--primary-soft); color: var(--primary); }
+.scan-frame { position: relative; margin: 18px 0 20px; aspect-ratio: 4 / 3; border-radius: 22px; background: linear-gradient(160deg, #1f2a3d, #2c3a52); display: grid; place-items: center; overflow: hidden; }
+.scan-frame .c { position: absolute; width: 30px; height: 30px; border: 4px solid #fff; opacity: 0.9; }
+.scan-frame .tl { top: 16px; left: 16px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.scan-frame .tr { top: 16px; right: 16px; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.scan-frame .bl { bottom: 16px; left: 16px; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+.scan-frame .br { bottom: 16px; right: 16px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+.scan-bag { width: 58%; background: #fff; border-radius: 10px; padding: 14px 16px; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 7px; }
+.scan-bag b { font-size: 0.9375rem; color: var(--primary); }
+.scan-bag i { display: block; height: 7px; border-radius: 4px; background: #e5e8eb; }
+.scan-bag i.short { width: 60%; }
+.scan-bag em { font-style: normal; font-size: 0.75rem; font-weight: 700; color: #191f28; background: #fff3bf; padding: 3px 6px; border-radius: 6px; align-self: flex-start; }
+@media (prefers-reduced-motion: no-preference) { .scan-frame::after { content: ''; position: absolute; left: 10%; right: 10%; height: 3px; background: #4dabf7; box-shadow: 0 0 12px #4dabf7; animation: scan-line 2.4s ease-in-out infinite; } }
+@keyframes scan-line { 0%, 100% { top: 18%; } 50% { top: 80%; } }
+.scan-tips { margin: 16px 0 6px; padding: 14px 16px 14px 32px; border-radius: 16px; background: var(--card); color: var(--ink-2); font-size: 0.875rem; line-height: 1.7; }
+.scan-photo { width: 100%; max-height: 260px; object-fit: contain; border-radius: 18px; background: #111; margin-bottom: 18px; }
+.scan-reading { align-items: center; }
+.scan-spin { width: 46px; height: 46px; border-radius: 50%; border: 5px solid var(--primary-soft); border-top-color: var(--primary); animation: spin 0.9s linear infinite; margin: 6px 0 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.scan-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.scan-card { margin: 0 !important; padding: 16px; }
+.scan-card.is-unsure { box-shadow: inset 0 0 0 2px #fcc419; }
+.scan-card.is-off { opacity: 0.6; }
+.scan-head { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.scan-head input { position: absolute; opacity: 0; pointer-events: none; }
+.scan-check { width: 28px; height: 28px; border-radius: 9px; border: 2px solid #c9ced6; display: grid; place-items: center; color: transparent; flex: none; }
+.scan-head input:checked + .scan-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.scan-head input:focus-visible + .scan-check { outline: 3px solid var(--primary-soft); }
+.scan-title { min-width: 0; }
+.scan-title b { display: block; font-size: 1.0625rem; font-weight: 800; word-break: keep-all; }
+.scan-title small { display: block; font-size: 0.8125rem; color: var(--ink-3); }
+.scan-card.is-unsure .scan-title small { color: #c27c0e; font-weight: 700; }
+.scan-fields { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, #eef0f3); display: flex; flex-direction: column; gap: 12px; }
+.scan-row { display: flex; flex-direction: column; gap: 6px; }
+.scan-days { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.scan-days .round { width: 38px; height: 38px; }
+.scan-days b { min-width: 4.5em; text-align: center; font-size: 1.0625rem; }
+.scan-days small { flex-basis: 100%; color: var(--ink-3); font-size: 0.8125rem; }
+.wiz-photo-all { margin-top: 10px; box-shadow: inset 0 0 0 2px #e5e8eb; }
+.wiz-photo-all .core { background: #191f28; box-shadow: none; }

@@ -37,6 +37,10 @@ export default function MedList({ ctx }) {
           <Icon name="plus" size={22} />
           약 등록하기
         </button>
+        <button type="button" className="btn-soft with-icon" style={{ marginTop: 8 }} onClick={() => navigate('/meds/scan')}>
+          <Icon name="camera" size={20} />
+          약봉투·처방전 사진으로 등록
+        </button>
       </div>
 
       {meds.length === 0 ? (
