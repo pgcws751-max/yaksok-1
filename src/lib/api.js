@@ -4,6 +4,7 @@
 //  - "가입 없이 체험해 보기": 이 기기에만 저장 (localApi.js)
 // ─────────────────────────────────────────────────────────────
 import * as local from './localApi.js';
+import { SAMPLE_NOTICES } from './notices.js';
 import * as remote from './remoteApi.js';
 import { load, save } from './storage.js';
 
@@ -62,3 +63,11 @@ export const adminStats = () => remote.adminStats();
 export const adminUsers = () => remote.adminUsers();
 export const adminUserDetail = (id) => remote.adminUserDetail(id);
 export const adminAuditLog = () => remote.adminAuditLog();
+
+// 공지사항 (체험 모드는 예시 공지)
+export const listNotices = () => (isDemo() ? Promise.resolve(SAMPLE_NOTICES) : remote.listNotices());
+export const adminNotices = () => remote.adminNotices();
+export const adminNotice = (id) => remote.adminNotice(id);
+export const saveNotice = (n) => remote.saveNotice(n);
+export const deleteNotice = (id) => remote.deleteNotice(id);
+export const uploadNoticeImage = (f) => remote.uploadNoticeImage(f);

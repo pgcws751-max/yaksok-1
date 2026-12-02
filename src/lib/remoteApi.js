@@ -340,3 +340,64 @@ export async function scanPrescription({ base64, mediaType }) {
   }
   return data;
 }
+
+// ───── 공지사항 ─────
+const NOTICE_COLS = 'id,title,body,image_url,link_type,link_url,link_label,starts_at,ends_at,active,sort_order,created_at,updated_at';
+
+// 회원: 지금 보여 줄 공지 (기간·사용 여부는 서버 정책이 걸러 줘요)
+export async function listNotices() {
+  const now = new Date().toISOString();
+  const { data, error } = await sb
+    .from('notices')
+    .select(NOTICE_COLS)
+    .eq('active', true)
+    .or(`starts_at.is.null,starts_at.lte.${now}`)
+    .or(`ends_at.is.null,ends_at.gt.${now}`)
+    .order('sort_order')
+    .order('created_at', { ascending: false });
+  if (error) fail('공지사항을 불러오지 못했어요');
+  return data;
+}
+
+// 관리자: 전체 공지
+export async function adminNotices() {
+  const { data, error } = await sb.from('notices').select(NOTICE_COLS).order('sort_order').order('created_at', { ascending: false });
+  if (error) fail('공지사항을 불러오지 못했어요');
+  return data;
+}
+export async function adminNotice(id) {
+  const { data, error } = await sb.from('notices').select(NOTICE_COLS).eq('id', id).maybeSingle();
+  if (error || !data) fail('공지사항을 찾지 못했어요');
+  return data;
+}
+export async function saveNotice(n) {
+  const row = {
+    title: n.title.trim(),
+    body: n.body.trim(),
+    image_url: n.image_url || null,
+    link_type: n.link_type,
+    link_url: n.link_type === 'none' ? null : n.link_url.trim(),
+    link_label: n.link_type === 'none' ? null : n.link_label?.trim() || null,
+    starts_at: n.starts_at || null,
+    ends_at: n.ends_at || null,
+    active: !!n.active,
+    sort_order: Number(n.sort_order) || 0,
+  };
+  const q = n.id ? sb.from('notices').update(row).eq('id', n.id) : sb.from('notices').insert(row);
+  const { data, error } = await q.select('id').single();
+  if (error) fail(/forbidden|policy|permission/.test(error.message) ? '관리자만 저장할 수 있어요' : '저장하지 못했어요. 입력값을 확인해 주세요');
+  return data.id;
+}
+export async function deleteNotice(id) {
+  const { error } = await sb.from('notices').delete().eq('id', id);
+  if (error) fail('삭제하지 못했어요');
+}
+export async function uploadNoticeImage(file) {
+  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' })[file.type];
+  if (!ext) fail('JPG, PNG, WEBP, GIF 이미지만 올릴 수 있어요');
+  if (file.size > 3 * 1024 * 1024) fail('이미지는 3MB 이하로 올려 주세요');
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await sb.storage.from('notice-images').upload(path, file, { contentType: file.type, upsert: false });
+  if (error) fail('이미지를 올리지 못했어요');
+  return sb.storage.from('notice-images').getPublicUrl(path).data.publicUrl;
+}
