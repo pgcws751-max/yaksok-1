@@ -3,6 +3,7 @@ import Icon from '../components/Icon.jsx';
 import { dialog } from '../components/Dialog.jsx';
 import MedIcon from '../components/MedIcon.jsx';
 import TabBar from '../components/TabBar.jsx';
+import NoticeSheet from '../components/NoticeSheet.jsx';
 import { addDays, dateLabel, weekStart } from '../lib/date.js';
 import useSwipe from '../lib/useSwipe.js';
 import { missedBetween, rateBetween, slotsOn, streakDays } from '../lib/schedule.js';
@@ -110,6 +111,7 @@ export default function Home({ ctx }) {
           <DayView ctx={ctx} day={day} />
         </div>
         <TabBar current="home" />
+        <NoticeSheet />
       </main>
     );
   }
@@ -131,6 +133,7 @@ export default function Home({ ctx }) {
         </section>
         </div>
         <TabBar current="home" />
+        <NoticeSheet />
       </main>
     );
   }
@@ -247,6 +250,7 @@ export default function Home({ ctx }) {
       )}
 
       <TabBar current="home" />
+        <NoticeSheet />
     </main>
   );
 }

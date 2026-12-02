@@ -32,6 +32,7 @@ import Install from './pages/settings/Install.jsx';
 import AdminApp from './pages/admin/AdminApp.jsx';
 import Chat from './pages/Chat.jsx';
 import Contacts from './pages/settings/Contacts.jsx';
+import Notices from './pages/settings/Notices.jsx';
 import AdminLogin from './pages/admin/AdminLogin.jsx';
 
 const AUTH_PATHS = ['/intro', '/login', '/signup', '/find-id', '/find-password'];
@@ -286,6 +287,7 @@ export default function App() {
   else if (path === '/settings/display') page = <Display ctx={ctx} />;
   else if (path === '/settings/install') page = <Install ctx={ctx} />;
   else if (path === '/settings/contacts') page = <Contacts ctx={ctx} />;
+  else if (path === '/notices') page = <Notices ctx={ctx} />;
   else page = <Home ctx={ctx} />;
 
   if (user && user.isAdmin && path.startsWith('/admin')) {
@@ -293,6 +295,11 @@ export default function App() {
       <>
         <AdminApp ctx={ctx} path={path} />
         <DialogHost />
+        {toast && (
+          <div className="toast" role="status" aria-live="polite">
+            {toast}
+          </div>
+        )}
       </>
     );
   }

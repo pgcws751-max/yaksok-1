@@ -5,6 +5,7 @@ import * as api from '../../lib/api.js';
 import { WEEKDAYS } from '../../lib/date.js';
 import { match, navigate } from '../../router.js';
 import { dialog } from '../../components/Dialog.jsx';
+import { NoticeEdit, NoticeList } from './AdminNotices.jsx';
 import { MEAL_TEXT, formatTime } from '../../time.js';
 
 // ───── 공통 ─────
@@ -380,15 +381,21 @@ function Audit() {
 const NAV = [
   { path: '/admin', label: '대시보드', icon: 'chart' },
   { path: '/admin/users', label: '회원', icon: 'user' },
+  { path: '/admin/notices', label: '공지사항', icon: 'bell' },
   { path: '/admin/audit', label: '열람 기록', icon: 'calendar' },
 ];
 
 export default function AdminApp({ ctx, path }) {
   const detail = match('/admin/users/:id', path);
-  const section = detail ? '/admin/users' : NAV.find((n) => n.path === path)?.path || '/admin';
-  const title = detail ? '회원 상세' : NAV.find((n) => n.path === section)?.label;
+  const noticeNew = path === '/admin/notices/new';
+  const noticeEdit = !noticeNew && match('/admin/notices/:id', path);
+  const section = detail ? '/admin/users' : noticeNew || noticeEdit ? '/admin/notices' : NAV.find((n) => n.path === path)?.path || '/admin';
+  const title = detail ? '회원 상세' : noticeNew ? '새 공지' : noticeEdit ? '공지 수정' : NAV.find((n) => n.path === section)?.label;
   const page = useMemo(() => {
     if (detail) return <UserDetail id={detail.id} />;
+    if (noticeNew) return <NoticeEdit toast={ctx.toast} />;
+    if (noticeEdit) return <NoticeEdit key={noticeEdit.id} id={noticeEdit.id} toast={ctx.toast} />;
+    if (section === '/admin/notices') return <NoticeList />;
     if (section === '/admin/users') return <Users />;
     if (section === '/admin/audit') return <Audit />;
     return <Dashboard />;
